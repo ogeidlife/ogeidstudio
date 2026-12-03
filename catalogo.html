@@ -193,7 +193,7 @@ const B="https://ogeidstudio.wordpress.com/wp-content/uploads/";
 /* ================================================================ */
 
 /* Coleções: [rótulo, descrição] */
-const G={pr:["Prints A4 · A3","Prints do Universo Ogeid, 2026. Disponíveis em A4 ou A3."],pa:["Pinturas A5","Pinturas numeradas em formato A5, 2025."],u26:["Série 2026","Obras de 2026 do Universo Ogeid."],n26:["Novidades","Obra nova do Universo Ogeid."],ob:["Obras 2023–24","Obras de 2023 e 2024 do Universo Ogeid."],ac:["Acervo 2016–25","Prints, esculturas e quadros de 2016 a 2025."],lv:["Livro","Portfólio impresso em edição limitada."]};
+const G={pr:["Prints A4 · A3","Prints do Universo Ogeid, 2026. Disponíveis em A4 ou A3."],pa:["Pinturas A5","Pinturas numeradas em formato A5, 2025."],u26:["Série 2026","Obras de 2026 do Universo Ogeid."],n26:["Novidades","Obra nova do Universo Ogeid."],ob:["Obras 2023–24","Obras de 2023 e 2024 do Universo Ogeid."],ac:["Acervo 2016–25","Prints, esculturas e quadros de 2016 a 2025."],lv:["Livro","Portfólio impresso em edição limitada."],so:["OGEID Sound","Tweeter de 80 W RMS com personagem impresso em 3D e pintado à mão."]};
 const T={pr:"Print Ogeid",pa:"Pintura A5",u26:"Sem título",n26:"Sem título",ob:"Sem título",ac:"Sem título",lv:"Livro"};
 /* Catálogo: coleção → [pasta padrão, linhas "arquivo|preço|título|id Mercado Livre|fotos extras (vírgula)|descrição"]
    preço 0 = indisponível; preço c = disponível, valor sob consulta. Para ter mais fotos numa obra, suba as imagens no WordPress e liste os caminhos no campo "fotos extras".
@@ -337,7 +337,8 @@ print-16.jpg|60|Print Ogeid Nº 16|||Carro amarelo com um braço rosa-pink para 
 print-17.jpg|60|Print Ogeid Nº 17|||Silhueta preta e rastro de cor do ciano ao amarelo, sobre fundo amarelo.
 print-18.jpg|60|Print Ogeid Nº 18|||Rostos brancos empilhados sobre fundo azul, cruzados por linhas vermelhas.
 print-19.jpg|60|Print Ogeid Nº 19|||Relógio de ponteiros azuis e cabelo preto sobre fundo amarelo.
-print-20.jpg|60|Print Ogeid Nº 20|||Relógio e setas sobre fundo roxo e ocre.`]
+print-20.jpg|60|Print Ogeid Nº 20|||Relógio e setas sobre fundo roxo e ocre.`],
+so:["novas/",`ogeid-sound-01.jpg|300|Mini Twitter — OGEID Sound||novas/ogeid-sound-01-d1.jpg,novas/ogeid-sound-01-d2.jpg,novas/ogeid-sound-01-d3.jpg,novas/ogeid-sound-01-d4.jpg,novas/ogeid-sound-01-d5.jpg,novas/ogeid-sound-01-d6.jpg,novas/ogeid-sound-01-d7.jpg|Tweeter de 4 ohms, com bobina de 1" de diâmetro, refrigerado com ferrofluido e potência de 80W RMS, com domo de seda e ímã de neodímio, possui resposta plana, acompanha um divisor de frequências com corte de 3,5 KHz e conjunto de suporte plano, embutido e inclinado que facilita a instalação em automóveis com múltiplas possibilidades de montagens.<br><br>A embalagem e o personagem foram todos pintados à mão. O personagem é impresso em 3D em PLA.<br><br><b>ESPECIFICAÇÕES:</b><br>Impedância nominal: 4 Ohms<br>Potência nominal: 80 W<br>Sensibilidade: 90 dB SPL<br>Resposta de frequência @ -10 dB: 1500 a 20000 Hz<br>Diâmetro da bobina: 25,4 mm (1")<br>Diâmetro nominal: 55 mm (2.1")<br>Crossover (HPF): 3500 Hz<br>Peso líquido: 241 g`]
 };
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -359,7 +360,7 @@ try{bag=JSON.parse(localStorage.getItem("og_bag")||"[]").map(b=>typeof b==="numb
 const pv=(i,f)=>i.fm?FMT[f||"A4"]:i.pr;
 const L=()=>bag.map(b=>({...items[b.n-1],f:b.f,p:pv(items[b.n-1],b.f)})),total=()=>L().reduce((s,i)=>s+i.p,0);
 const inBag=(n,f)=>bag.some(b=>b.n===n&&b.f===f),fl=i=>i.fm?" ("+i.f+")":"";
-const rk=i=>i.g==="pr"?2:i.g==="n26"?1:0;
+const rk=i=>i.g==="so"?3:i.g==="pr"?2:i.g==="n26"?1:0;
 const fmtBox=i=>`<div class="lbl" id="fl">Escolha o formato</div><div class="fmts" role="radiogroup" aria-labelledby="fl">${Object.keys(FMT).map(f=>`<button type="button" class="fmt" role="radio" data-f="${f}" aria-checked="${f===fmt}"><b>${f}</b><span>${FD[f]}</span><em>${brl(FMT[f])}</em></button>`).join("")}</div><div class="pr" id="prv">${brl(FMT[fmt])} <small>formato ${fmt}</small></div>`;
 function pickF(){$$(".fmt").forEach(b=>b.setAttribute("aria-checked",b.dataset.f===fmt));const p=$("#prv");if(p)p.innerHTML=brl(FMT[fmt])+" <small>formato "+fmt+"</small>";upd()}
 
